@@ -13,6 +13,9 @@ on:
       - 'Start-CareerMCP.cmd'
       - 'install_tunnel_client.py'
       - 'tests/test_tunnel_install.py'
+      - 'mcp_read.py'
+      - 'mcp_server.py'
+      - 'tests/test_mcp_read.py'
 permissions:
   contents: read
 jobs:
