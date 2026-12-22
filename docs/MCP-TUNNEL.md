@@ -14,16 +14,22 @@ only use the plugin in your own trusted account.
 2. In https://platform.openai.com/settings/organization/api-keys create a
    restricted runtime key with Tunnels Read + Use only. Do not use an admin key.
    Never post the key in chat or commit it. The launcher prompts locally.
-3. Download the Windows amd64 full client from the official release page:
-   https://github.com/openai/tunnel-client/releases/latest . Extract
-   `tunnel-client.exe` into `private/` in this repository. Do not bypass
-   Windows security controls if your system blocks the executable.
-4. Update the existing repository. In PowerShell, run
-   ` .\Start-CareerMCP.ps1 -Configure ` (without surrounding spaces) the first
-   time. It creates a private virtual environment as needed and configures a
-   dedicated tunnel profile. Later run ` .\Start-CareerMCP.ps1 ` instead.
-   The runtime key is passed in the process environment and cleared upon normal
-   exit; no key is intentionally written by the launcher.
+3. Update the existing repository. Double-click `Start-CareerMCP.cmd` or run
+   ` .\Start-CareerMCP.ps1 ` in PowerShell (without surrounding spaces). The
+   installer selects the official Windows AMD64 or ARM64 archive from
+   https://github.com/openai/tunnel-client/releases/latest, verifies the GitHub
+   release SHA-256 digest and saves the executable under `private/mcp-tools/`.
+   No Foundry files or configuration are used. If the official release has no
+   digest or Windows blocks the executable, stop rather than bypass security.
+4. The launcher creates a private Python virtual environment, asks for the
+   restricted runtime key and (on first configuration) the tunnel ID.
+   If you opt in to remembering the key, it is saved using Windows DPAPI for
+   this Windows user only, after doctor succeeds. Use
+   ` .\Start-CareerMCP.ps1 -ForgetKey ` to remove it. DPAPI does not protect
+   against malware running as the same user. The launcher restores the prior
+   process environment on exit. Subsequent runs reuse the verified client,
+   configuration and saved key. If you already configured a profile manually,
+   do not overwrite it; inspect the CLI's profile help first.
 5. Keep the process running after doctor succeeds. Open the reported local
    admin UI if needed to verify readiness. In https://chatgpt.com/plugins add a
    custom MCP server, choose Tunnel, select that tunnel, and create a private
