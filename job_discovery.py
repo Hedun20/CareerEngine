@@ -1,6 +1,7 @@
 """Fetch public job listings from explicitly configured Greenhouse and Lever boards."""
 import json
 import sys
+from job_requirements import extract
 from urllib.request import urlopen, Request
 from urllib.parse import quote, urlsplit
 
@@ -17,7 +18,8 @@ def normalize(provider, employer, payload):
         location = (row.get("location") or {}).get("name") if provider == "greenhouse" else (row.get("categories") or {}).get("location")
         if not url or not title or row.get("id") is None:
             continue
-        result.append(dict(id=f"{provider}:{employer}:{row['id']}", employer=employer, role=title, jobUrl=url, location=location, source=provider, kind=None, compensation_eur=None, duration_months=None))
+        description = row.get('content') if provider == 'greenhouse' else ' '.join([row.get('descriptionPlain') or row.get('description') or '', *[item.get('content', '') for item in row.get('lists', [])]])
+        result.append(dict(description=description, mentioned_skills=extract(description), id=f"{provider}:{employer}:{row['id']}", employer=employer, role=title, jobUrl=url, location=location, source=provider, kind=None, compensation_eur=None, duration_months=None))
     return result
 
 def discover(boards):
@@ -27,7 +29,7 @@ def discover(boards):
         token = quote(board["token"], safe="")
         try:
             if provider == "greenhouse":
-                url = f"https://boards-api.greenhouse.io/v1/boards/{token}/jobs"
+                url = f"https://boards-api.greenhouse.io/v1/boards/{token}/jobs?content=true"
             elif provider == "lever":
                 url = f"https://api.lever.co/v0/postings/{token}?mode=json"
             else:
