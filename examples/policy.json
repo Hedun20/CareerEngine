@@ -1,0 +1,10 @@
+{
+  "employment": {
+    "duration_months": 12,
+    "compensation_eur": 55000
+  },
+  "contract": {
+    "duration_months": 6,
+    "compensation_eur": 45
+  }
+}
