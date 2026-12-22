@@ -1,0 +1,28 @@
+name: Daily public job discovery
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '15 7 * * *'
+permissions:
+  contents: read
+concurrency:
+  group: public-job-discovery
+  cancel-in-progress: false
+jobs:
+  discover:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m unittest discover -s tests -v
+      - run: python job_discovery.py config/boards.json > public-jobs.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: public-job-discovery
+          path: public-jobs.json
+          retention-days: 7
+      - run: |
+          python -c 'import json; d=json.load(open("public-jobs.json")); print("Jobs:",len(d["jobs"]),"Source errors:",len(d["errors"])); assert d["jobs"], "No jobs retrieved"'
