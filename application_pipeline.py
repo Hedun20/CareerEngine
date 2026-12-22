@@ -21,6 +21,8 @@ def prepare(jobs, profile, policy, history):
         skills = {s.casefold() for s in profile.get("skills", [])}
         matched = sorted(required[k] for k in required.keys() & skills)
         missing = sorted(required[k] for k in required.keys() - skills)
+        mentioned = {s.casefold(): s for s in job.get("mentioned_skills", [])}
+        matched_mentions = sorted(mentioned[k] for k in mentioned.keys() & skills)
         facts = [a["text"] for e in profile.get("experience", []) for a in e.get("achievements", []) if a.get("verified") is True]
         letter = f"Dear Hiring Team,\n\nI am interested in the {job['role']} position at {job['employer']}.\n"
         if matched:
@@ -28,7 +30,7 @@ def prepare(jobs, profile, policy, history):
         if facts:
             letter += "\n" + facts[0] + "\n"
         letter += "\nI would welcome the opportunity to discuss how my experience could contribute to your team.\n\nKind regards,\n" + profile["name"] + "\n"
-        packets.append({"id":job["id"],"jobUrl":job.get("jobUrl"),"eligibility":eligibility,"matched_skills":matched,"unconfirmed_skills":missing,"match_ratio":len(matched)/len(required) if required else None,"resume":render(profile,matched),"cover_letter":letter,"status":"draft","requires_review":True})
+        packets.append({"id":job["id"],"jobUrl":job.get("jobUrl"),"eligibility":eligibility,"matched_skills":matched,"unconfirmed_skills":missing,"matched_mentions":matched_mentions,"mention_match_ratio":len(matched_mentions)/len(mentioned) if mentioned else None,"match_ratio":len(matched)/len(required) if required else None,"resume":render(profile,matched or matched_mentions),"cover_letter":letter,"status":"draft","requires_review":True})
     return packets
 
 if __name__ == "__main__":
