@@ -1,6 +1,12 @@
 name: Daily public job discovery
 on:
   workflow_dispatch:
+  push:
+    paths:
+      - '.github/workflows/discovery.yml'
+      - 'config/boards.json'
+      - 'job_discovery.py'
+      - 'job_requirements.py'
   schedule:
     - cron: '15 7 * * *'
 permissions:
