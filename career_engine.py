@@ -28,6 +28,20 @@ def screen(job, policy):
             rejected.append(field)
         elif job.get(field) is not True:
             review.append("unverified " + field)
+    country = policy.get("residence_country")
+    countries = job.get("remote_countries")
+    if country and isinstance(countries, list) and countries:
+        if country.casefold() not in [c.casefold() for c in countries if isinstance(c, str)]:
+            if job.get("relocation_supported") is True:
+                review.append("verify relocation and destination work authorization")
+            else:
+                rejected.append("remote country restriction")
+    if job.get("requires_local_residence") is True and country:
+        destination = job.get("required_residence_country")
+        if isinstance(destination, str) and destination.casefold() != country.casefold():
+            rejected.append("existing local residence required")
+        elif not destination:
+            review.append("unknown required residence country")
     return {"status": "reject" if rejected else "review" if review else "eligible",
             "reasons": rejected, "unknowns": review}
 
