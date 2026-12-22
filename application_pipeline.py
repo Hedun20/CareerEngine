@@ -27,7 +27,7 @@ def prepare(jobs, profile, policy, history):
             letter += "My listed skills include " + ", ".join(matched) + ".\n"
         if facts:
             letter += "\n" + facts[0] + "\n"
-        letter += "\nKind regards,\n" + profile["name"] + "\n"
+        letter += "\nI would welcome the opportunity to discuss how my experience could contribute to your team.\n\nKind regards,\n" + profile["name"] + "\n"
         packets.append({"id":job["id"],"jobUrl":job.get("jobUrl"),"eligibility":eligibility,"matched_skills":matched,"unconfirmed_skills":missing,"match_ratio":len(matched)/len(required) if required else None,"resume":render(profile,matched),"cover_letter":letter,"status":"draft","requires_review":True})
     return packets
 
