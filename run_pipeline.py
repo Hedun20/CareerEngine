@@ -9,7 +9,7 @@ def run(boards, profile, policy, history):
     discovered = discover(boards)
     packets = prepare(discovered["jobs"], profile, policy, history)
     packets.sort(key=lambda p: (p["eligibility"]["status"] != "eligible",
-                                -(p["match_ratio"] or 0)))
+                                -(p["match_ratio"] if p["match_ratio"] is not None else p.get("mention_match_ratio") or 0)))
     return {"discovered_count": len(discovered["jobs"]),
             "errors": discovered["errors"], "packets": packets,
             "eligible_count": sum(p["eligibility"]["status"] == "eligible" for p in packets),
