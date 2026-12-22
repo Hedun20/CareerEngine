@@ -1,0 +1,32 @@
+{
+  "name": "Example Candidate",
+  "headline": "Software Engineer",
+  "location": "Example City",
+  "contact": {
+    "email": "candidate@example.invalid"
+  },
+  "skills": [
+    "TypeScript",
+    "React"
+  ],
+  "experience": [
+    {
+      "company": "Example Company",
+      "role": "Software Engineer",
+      "start": "2020-01",
+      "end": "2025-01",
+      "achievements": [
+        {
+          "id": "a1",
+          "text": "Implemented a customer portal.",
+          "verified": true,
+          "tags": [
+            "frontend"
+          ]
+        }
+      ]
+    }
+  ],
+  "projects": [],
+  "languages": []
+}
