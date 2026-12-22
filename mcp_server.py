@@ -18,5 +18,18 @@ def get_application_dossier(application_id: str) -> dict:
     finally:
         memory.close()
 
+@server.tool()
+def get_task_status(task_id: str) -> dict:
+    """Read the status of an existing task."""
+    from task_queue import TaskQueue
+    path = Path(os.environ["CAREERENGINE_DB"]).expanduser().resolve()
+    if not path.is_file():
+        raise FileNotFoundError("CareerEngine database is not configured")
+    queue = TaskQueue(path)
+    try:
+        return queue.status(task_id)
+    finally:
+        queue.close()
+
 if __name__ == "__main__":
     server.run(transport="stdio")
