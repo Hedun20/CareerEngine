@@ -1,0 +1,114 @@
+[
+  {
+    "name": "LinkedIn",
+    "account_status": "not_connected",
+    "access_mode": "manual_or_authorized_api",
+    "automated_submission": false,
+    "profile_write": false
+  },
+  {
+    "name": "Indeed",
+    "account_status": "not_connected",
+    "access_mode": "manual_or_authorized_api",
+    "automated_submission": false,
+    "profile_write": false
+  },
+  {
+    "name": "StepStone",
+    "account_status": "not_connected",
+    "access_mode": "manual_or_authorized_api",
+    "automated_submission": false,
+    "profile_write": false
+  },
+  {
+    "name": "Freelancermap",
+    "account_status": "not_connected",
+    "access_mode": "manual_or_authorized_api",
+    "automated_submission": false,
+    "profile_write": false
+  },
+  {
+    "name": "Wellfound",
+    "account_status": "not_connected",
+    "access_mode": "manual_or_authorized_api",
+    "automated_submission": false,
+    "profile_write": false
+  },
+  {
+    "name": "Upwork",
+    "account_status": "not_connected",
+    "access_mode": "manual_or_authorized_api",
+    "automated_submission": false,
+    "profile_write": false
+  },
+  {
+    "name": "XING",
+    "account_status": "not_connected",
+    "access_mode": "manual_or_authorized_api",
+    "automated_submission": false,
+    "profile_write": false
+  },
+  {
+    "name": "Hays",
+    "account_status": "not_connected",
+    "access_mode": "manual_or_authorized_api",
+    "automated_submission": false,
+    "profile_write": false
+  },
+  {
+    "name": "Remote100K",
+    "account_status": "not_connected",
+    "access_mode": "manual_or_authorized_api",
+    "automated_submission": false,
+    "profile_write": false
+  },
+  {
+    "name": "Himalayas",
+    "account_status": "not_connected",
+    "access_mode": "manual_or_authorized_api",
+    "automated_submission": false,
+    "profile_write": false
+  },
+  {
+    "name": "We Work Remotely",
+    "account_status": "not_connected",
+    "access_mode": "manual_or_authorized_api",
+    "automated_submission": false,
+    "profile_write": false
+  },
+  {
+    "name": "Working Nomads",
+    "account_status": "not_connected",
+    "access_mode": "manual_or_authorized_api",
+    "automated_submission": false,
+    "profile_write": false
+  },
+  {
+    "name": "NoDesk",
+    "account_status": "not_connected",
+    "access_mode": "manual_or_authorized_api",
+    "automated_submission": false,
+    "profile_write": false
+  },
+  {
+    "name": "Remote.co",
+    "account_status": "not_connected",
+    "access_mode": "manual_or_authorized_api",
+    "automated_submission": false,
+    "profile_write": false
+  },
+  {
+    "name": "GULP",
+    "account_status": "not_connected",
+    "access_mode": "manual_or_authorized_api",
+    "automated_submission": false,
+    "profile_write": false
+  },
+  {
+    "name": "Jobgether",
+    "account_status": "not_connected",
+    "access_mode": "manual_or_authorized_api",
+    "automated_submission": false,
+    "profile_write": false
+  }
+]
