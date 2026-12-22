@@ -6,4 +6,4 @@ Prioritize Western European compensation markets, especially Germany. Poland may
 
 Keep compensation thresholds private. Never proactively disclose candidate salary expectations in outreach. Unknown compensation requires review, not invented salary.
 
-Suggested initial allocation: Full-Stack 35%, Architect 25%, AI Application Engineer 20%, Technical Lead 20%. Adjust based on mature cohort conversion. These allocations are proposed defaults, not measured outcomes.
+Suggested initial allocation: Full-Stack 32%, Architect 32%, AI Application Engineer 31%, Technical Lead 5%. Adjust based on mature cohort conversion. These allocations are proposed defaults, not measured outcomes.
