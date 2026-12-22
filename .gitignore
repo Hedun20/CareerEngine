@@ -8,3 +8,12 @@ data/
 *.db
 node_modules/
 dist/
+
+# Local account credentials and browser state
+.env.*
+!.env.example
+browser-state/
+browser-profiles/
+playwright/.auth/
+*.cookies.json
+storage_state.json
