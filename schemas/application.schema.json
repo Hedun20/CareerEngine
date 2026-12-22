@@ -1,0 +1,118 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Application",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "id",
+    "employer",
+    "role",
+    "status",
+    "events"
+  ],
+  "properties": {
+    "id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "employer": {
+      "type": "string",
+      "minLength": 1
+    },
+    "role": {
+      "type": "string",
+      "minLength": 1
+    },
+    "jobUrl": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "resumeVersion": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "source": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "status": {
+      "enum": [
+        "discovered",
+        "draft",
+        "submitted",
+        "acknowledged",
+        "screening_invited",
+        "screening_completed",
+        "human_interview_invited",
+        "human_interview_completed",
+        "rejected",
+        "offer",
+        "withdrawn",
+        "unknown"
+      ]
+    },
+    "rejectionReason": {
+      "type": [
+        "object",
+        "null"
+      ],
+      "properties": {
+        "category": {
+          "enum": [
+            "work_authorization",
+            "location",
+            "language",
+            "compensation",
+            "experience",
+            "skills",
+            "competition_unspecified",
+            "unknown",
+            "other"
+          ]
+        },
+        "specific": {
+          "type": "boolean"
+        },
+        "evidence": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "category",
+        "specific",
+        "evidence"
+      ],
+      "additionalProperties": false
+    },
+    "events": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "type",
+          "date",
+          "evidenceRef"
+        ],
+        "properties": {
+          "type": {
+            "type": "string"
+          },
+          "date": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "evidenceRef": {
+            "type": "string"
+          }
+        },
+        "additionalProperties": false
+      }
+    }
+  }
+}
