@@ -19,5 +19,18 @@ class ScreeningTests(unittest.TestCase):
         job = dict(self.job, kind="contract", permanent=False, duration_months=3, compensation_eur=70, compensation_basis="hourly")
         self.assertEqual(screen(job, self.policy)["status"], "reject")
 
+    def test_remote_country_restriction(self):
+        policy = dict(self.policy, residence_country="DE")
+        self.assertEqual(screen(dict(self.job, remote_countries=["NL"]), policy)["status"], "reject")
+    def test_remote_country_allowed(self):
+        policy = dict(self.policy, residence_country="DE")
+        self.assertEqual(screen(dict(self.job, remote_countries=["DE", "NL"]), policy)["status"], "eligible")
+    def test_relocation_review(self):
+        policy = dict(self.policy, residence_country="DE")
+        self.assertEqual(screen(dict(self.job, remote_countries=["NL"], relocation_supported=True), policy)["status"], "review")
+    def test_existing_residence_required(self):
+        policy = dict(self.policy, residence_country="DE")
+        self.assertEqual(screen(dict(self.job, requires_local_residence=True, required_residence_country="NL"), policy)["status"], "reject")
+
 if __name__ == "__main__":
     unittest.main()
