@@ -1,4 +1,5 @@
 import json
+from contextlib import closing
 import sqlite3
 import tempfile
 import unittest
@@ -20,7 +21,7 @@ class ReaderTests(unittest.TestCase):
 
     def test_reads_existing_tasks_and_cannot_write(self):
         path = self.root / "career.db"
-        with sqlite3.connect(path) as db:
+        with closing(sqlite3.connect(path)) as db, db:
             db.execute("CREATE TABLE tasks(id,payload,state,expires,evidence)")
             db.execute("INSERT INTO tasks VALUES ('id','{}','pending',123,NULL)")
         self.assertEqual(self.reader.status()["task_states"], {"pending":1})
@@ -42,7 +43,7 @@ class ReaderTests(unittest.TestCase):
             self.reader.job("../telegram.credentials.json")
 
     def test_dossier(self):
-        with sqlite3.connect(self.root / "career.db") as db:
+        with closing(sqlite3.connect(self.root / "career.db")) as db, db:
             db.execute("CREATE TABLE applications(id,snapshot)")
             db.execute("CREATE TABLE messages(provider,message_id,direction,timestamp,payload,application_id)")
             db.execute("INSERT INTO applications VALUES ('a','{}')")
