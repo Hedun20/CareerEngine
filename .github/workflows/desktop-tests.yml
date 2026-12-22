@@ -9,6 +9,10 @@ on:
       - 'run_telegram.py'
       - 'Start-CareerEngine.cmd'
       - 'tests/test_desktop_runtime.py'
+      - 'Start-CareerMCP.ps1'
+      - 'Start-CareerMCP.cmd'
+      - 'install_tunnel_client.py'
+      - 'tests/test_tunnel_install.py'
 permissions:
   contents: read
 jobs:
@@ -22,3 +26,11 @@ jobs:
           python-version: '3.12'
       - run: python -c "import tkinter; import career_desktop"
       - run: python -m unittest discover -s tests -v
+
+      - name: Parse MCP launcher in Windows PowerShell
+        shell: powershell
+        run: |
+          $tokens = $null
+          $errors = $null
+          [System.Management.Automation.Language.Parser]::ParseFile((Join-Path $PWD 'Start-CareerMCP.ps1'), [ref]$tokens, [ref]$errors) | Out-Null
+          if ($errors.Count -gt 0) { $errors | Out-String | Write-Error; exit 1 }
