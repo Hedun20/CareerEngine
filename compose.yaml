@@ -1,0 +1,14 @@
+services:
+  telegram:
+    build: .
+    restart: unless-stopped
+    env_file:
+      - .env
+    volumes:
+      - career_data:/data
+    security_opt:
+      - no-new-privileges:true
+    cap_drop:
+      - ALL
+volumes:
+  career_data:
