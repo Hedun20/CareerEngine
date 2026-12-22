@@ -34,5 +34,12 @@ class TaskQueue:
                                    (evidence,task_id)).rowcount == 1
     def uncertain(self, task_id):
         return self._transition(task_id,"executing","needs_reconciliation",False)
+    def status(self, task_id):
+        row = self.db.execute("SELECT id,payload,state,expires,evidence FROM tasks WHERE id=?", (task_id,)).fetchone()
+        if row is None:
+            raise KeyError(task_id)
+        return dict(id=row[0],payload=json.loads(row[1]),state=row[2],expires=row[3],evidence=row[4])
+    def reject(self, task_id):
+        return self._transition(task_id,"pending","rejected",True)
     def close(self):
         self.db.close()
